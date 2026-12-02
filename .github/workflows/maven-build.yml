@@ -35,7 +35,7 @@ jobs:
 
       - uses: mfinelli/setup-shfmt@a25fda4c1fe115aec0f85e04126610841bc3141d # v4.0.1
         with:
-          shfmt-version: 3.14.1
+          shfmt-version: 3.15.0
 
       - name: Set up java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -151,7 +151,7 @@ jobs:
 
       - uses: mfinelli/setup-shfmt@a25fda4c1fe115aec0f85e04126610841bc3141d # v4.0.1
         with:
-          shfmt-version: 3.14.1
+          shfmt-version: 3.15.0
 
       - name: Set up Helm
         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
@@ -271,7 +271,7 @@ jobs:
 
       - uses: mfinelli/setup-shfmt@a25fda4c1fe115aec0f85e04126610841bc3141d # v4.0.1
         with:
-          shfmt-version: 3.14.1
+          shfmt-version: 3.15.0
 
       - name: Set up Helm
         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
