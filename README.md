@@ -1,5 +1,13 @@
 # camel-first — Apache Camel with Spring Boot
 
+[![Maven Build](https://github.com/dboeckli/camel-first/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/camel-first/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_camel-first&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_camel-first)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_camel-first&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_camel-first)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_camel-first&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_camel-first)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_camel-first&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_camel-first)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_camel-first&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_camel-first)
+
 A hands-on learning project for Apache Camel on Spring Boot. It collects small, focused routes that
 demonstrate message transformation, bean invocation, custom processors, JMS messaging, file
 processing, structured logging and observability.
@@ -205,12 +213,16 @@ Development in an isolated Docker sandbox via
 Prerequisites: `sbx` CLI, secrets (`sbx secret set github` + `sbx secret set github-maven`),
 IntelliJ-MCP registration (`sbx mcp add idea --url http://localhost:64342/stream --skip-ssrf-check`).
 
+Allow the kit sources (GitHub / Codeberg, without cloning):
+
+```powershell
+sbx settings set kit.allowedSources --% "["docker.io/","github.com/dboeckli/","codeberg.org/dboeckli/"]"
+```
+
 Start (PowerShell) with a read-only host Maven cache (no re-download of cached dependencies):
 
 ```powershell
-sbx run opencode `
-    --kit "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=opencode-agent" `
-    --template docker.io/domboeckli/sbx-opencode-tooling:latest `
+sbx run docker.io/domboeckli/sbx-opencode:latest `
     --skills=off `
     --static-mcp idea,k8s,docker `
     . `
